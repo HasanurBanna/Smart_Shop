@@ -77,21 +77,20 @@ export const productUpdate = async (req, res) => {
 
 // productDelete...
 export const productDelete = async (req, res) => {
-    try {
-        const {id} = req.params;
-        const deletrProduct = await Product.findByIdAndDelete(id)
-        if(!deletrProduct){
-            return res.status(401).json({message: "Product not found"});
-        };
-        return res.status(201).json({
-            message: "Product Delete succerssfully",
-            data: deletrProduct,
-        })
-    } catch (error) {
-        res.status(500).json({
-            message: "Internal server error",
-            error: error.message,
-        })
+  try {
+    const { id } = req.params;
+    const deletrProduct = await Product.findByIdAndDelete(id);
+    if (!deletrProduct) {
+      return res.status(401).json({ message: "Product not found" });
     }
-}
-
+    return res.status(201).json({
+      message: "Product Delete succerssfully",
+      data: deletrProduct,
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: "Internal server error",
+      error: error.message,
+    });
+  }
+};
